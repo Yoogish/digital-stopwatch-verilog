@@ -1,23 +1,22 @@
-# Digital Stopwatch System Design and Verification
+# Digital Turn-Based Timing System (RTL Implementation)
 
 ## Overview
+This repository contains the RTL design, implementation, and verification for a digital dual-timer system (modeled as a chess clock). The project evolved from a basic synchronous up-counter into a robust digital architecture capable of handling asynchronous physical hardware inputs, state management, and memory loading.
 
-Designed and implemented a digital stopwatch system in Verilog HDL using synchronous RTL design principles. The system supports start, pause, and reset functionality while tracking elapsed time using minute-second counters.
+## Architecture & Features
 
-## Features
+- **Master Finite State Machine (FSM):** Controls turn logic, pause states, and game-over/timeout conditions between two competing timers.
+- **Hardware-Realistic Input Conditioning:** Integrated 2-stage D-Flip-Flop synchronizers and debouncers to mitigate metastability from mechanical switches.
+- **Programmable Down-Counters:** Custom timer modules featuring asynchronous dynamic loading to support Fischer time increments (+3 seconds per move).
+- **Self-Checking Verification:** Developed a testbench utilizing automatic assertion-style checks to verify state transitions without relying purely on VCD waveform analysis.
 
-- Minute-second stopwatch implementation
-- Start and pause control
-- Reset functionality
-- Seven-segment display decoder
-- RTL design using Verilog HDL
-- Functional verification through simulation
+## Module Breakdown
+* `chess_clock_top.v`: Top-level integration module.
+* `chess_fsm.v`: Combinational logic and sequential state management.
+* `fischer_timer.v`: Core timing datapath and minute/second calculations.
+* `debouncer.v`: Input signal conditioning.
+* `seven_seg.v`: BCD-to-Seven Segment decoding logic.
 
-## Tools Used
-
-- Verilog HDL
-- Icarus Verilog
-
-## Verification
-
-Developed dedicated testbenches to verify stopwatch functionality, including counting, pause/resume operation, and reset behavior. Generated VCD waveforms for simulation-based verification.
+## Tools
+* **Verilog HDL**
+* **Icarus Verilog** (Simulation and Verification)
